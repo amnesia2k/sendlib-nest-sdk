@@ -132,13 +132,11 @@ describe('SendlibModule registration', () => {
 
   it('supports overriding the raw client with a typed fake', async () => {
     const send = vi.fn<Sendlib['emails']['send']>();
-    const originalClient = new Sendlib({ apiKey: 'test-key' });
-    const fakeClient: Sendlib = {
-      batches: originalClient.batches,
-      deliverability: originalClient.deliverability,
+    // A real instance with only `emails` swapped; an object literal would trip
+    // typescript-eslint's no-unsafe-class-instance-assignment.
+    const fakeClient: Sendlib = Object.assign(new Sendlib({ apiKey: 'test-key' }), {
       emails: { send },
-      templates: originalClient.templates,
-    };
+    });
     const response = { marker: 'provider-override' };
     send.mockResolvedValue(response);
 

@@ -6,13 +6,9 @@ import { SendlibService } from '../../src/index.js';
 import type { SendEmailResponse, Sendlib } from '../../src/index.js';
 
 function clientWithSend(send: Sendlib['emails']['send']): Sendlib {
-  const client = new NestSdk.Sendlib({ apiKey: 'test-key' });
-  return {
-    batches: client.batches,
-    deliverability: client.deliverability,
-    emails: { send },
-    templates: client.templates,
-  };
+  // A real instance with only `emails` swapped, so the fake stays a true Sendlib
+  // (typescript-eslint's no-unsafe-class-instance-assignment rejects object literals).
+  return Object.assign(new NestSdk.Sendlib({ apiKey: 'test-key' }), { emails: { send } });
 }
 
 describe('SendlibService', () => {
